@@ -1,0 +1,58 @@
+\begin{tikzpicture}[font=\fontsize{8}{9.2}\selectfont,>=Latex,
+box/.style={draw=black!60,rounded corners=1.5pt,align=center,fill=blue!4,inner sep=4pt},
+prior/.style={box,fill=orange!10},
+flow/.style={->,thick,draw=black!65}]
+\begin{scope}[xshift=-0.8cm]
+  \input{figures/imu_placement}
+\end{scope}
+\node[box,text width=2.1cm,minimum height=1.65cm] (lstm) at (2.55,0)
+ {6-D per IMU\\Shared LSTM\\$2 \times 64$ units\\Node embedding\\Window reset};
+\draw[flow] (placement-out)--(lstm.west);
+
+\node[box,text width=2.15cm,minimum height=.62cm] (left) at (5.35,2.2)
+ {Left pool $\ell_L$\\$P,L_T,L_S,L_F$};
+\node[box,text width=2.15cm,minimum height=.62cm] (pelvis) at (5.35,0)
+ {Pelvis pool $\ell_P$\\$P$};
+\node[box,text width=2.15cm,minimum height=.62cm] (right) at (5.35,-2.2)
+ {Right pool $\ell_R$\\$P,R_T,R_S,R_F$};
+\draw[flow] (lstm.east)--++(.27,0)|-(left.west);
+\draw[flow] (lstm.east)--(pelvis.west);
+\draw[flow] (lstm.east)--++(.27,0)|-(right.west);
+
+\node[box,text width=3.5cm,minimum height=.68cm] (exleft) at (9.0,2.2)
+ {$u_L=F([\ell_L,g])$\\$\widetilde v_L=V(u_L)+\gamma_L\rho_L$};
+\node[box,text width=3.5cm,minimum height=.68cm] (expelvis) at (9.0,0)
+ {$u_P=F([\ell_P,g])$\\$\widetilde v_P=V(u_P)+\gamma_P\rho_P$};
+\node[box,text width=3.5cm,minimum height=.68cm] (exright) at (9.0,-2.2)
+ {$u_R=F([\ell_R,g])$\\$\widetilde v_R=V(u_R)+\gamma_R\rho_R$};
+\draw[flow](left.east)--(exleft.west);
+\draw[flow](pelvis.east)--(expelvis.west);
+\draw[flow](right.east)--(exright.west);
+
+\node[prior,text width=3.5cm,minimum height=.58cm] (leftprior) at (9.0,3.3)
+ {Height (common)\\Left thigh + shank (local)};
+\node[prior,text width=3.5cm,minimum height=.58cm] (pelvisprior) at (9.0,1.1)
+ {Height (common)\\Empty local route};
+\node[prior,text width=3.5cm,minimum height=.58cm] (rightprior) at (9.0,-1.1)
+ {Height (common)\\Right thigh + shank (local)};
+\draw[flow,draw=orange!75!black](leftprior.south)--(exleft.north);
+\draw[flow,draw=orange!75!black](pelvisprior.south)--(expelvis.north);
+\draw[flow,draw=orange!75!black](rightprior.south)--(exright.north);
+
+\node[align=center,text width=4.6cm] at (3.6,3.35)
+ {$g$ is the masked global node mean.\\Every expert receives $g$.\\$F$, $V$, and prior modules are shared.};
+\node[box,text width=2.15cm,minimum height=1.55cm] (fusion) at (12.85,0)
+ {Dynamic fusion\\$s_e=S([u_e,\widetilde v_e])$\\$\alpha_e=\operatorname{softmax}_e(s)$\\contribution weights};
+\draw[flow](exleft.east)--++(.32,0)|-(fusion.north west);
+\draw[flow](expelvis.east)--(fusion.west);
+\draw[flow](exright.east)--++(.32,0)|-(fusion.south west);
+\node[box,text width=2.15cm,minimum height=1.15cm] (out) at (15.85,0)
+ {Weighted sum\\$\sum_e\alpha_e\widetilde v_e$\\Inverse scaling\\Centroid velocity $\widehat v$};
+\draw[flow](fusion.east)--(out.west);
+\node[align=center,text width=17.2cm,font=\fontsize{7.5}{8.5}\selectfont] at (7.85,-3.2)
+ {$\rho_e=0.1\tanh D([u_e,q^c,q^l_e])$,\quad
+ $\gamma_e=\operatorname{sigmoid}H([u_e,q^c,q^l_e])$.
+ Corrections act in normalized velocity space.\\
+ All experts predict the same Pelvis1--4 centroid velocity.
+ Overlap averaging and measured-$\Delta t$ integration reconstruct position.};
+\end{tikzpicture}

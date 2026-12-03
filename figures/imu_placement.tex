@@ -1,0 +1,101 @@
+% Wearable placement, frontal projection. The two pelvic symbols indicate
+% posterior locations schematically and do not encode a measured offset.
+\begin{scope}[
+  placement outline/.style={draw=black!65,fill=black!8,line width=.55pt,line join=round},
+  placement detail/.style={draw=black!45,line width=.36pt,line cap=round},
+  placement wire/.style={draw=black!48,line width=.40pt,line join=round},
+  placement label/.style={anchor=west,inner sep=0pt,font=\sffamily\fontsize{8}{8.4}\selectfont,align=left},
+  placement key/.style={anchor=west,inner sep=0pt,font=\sffamily\fontsize{7.5}{8.3}\selectfont},
+  placement imu/.style={draw=blue!40!black,fill=blue!50!cyan!78!black,
+                        line width=.38pt,rounded corners=.35pt},
+  placement center/.style={draw=orange!55!black,fill=white,line width=.85pt}
+]
+\draw[draw=black!55,line width=.45pt,rounded corners=2pt]
+  (-1.53,-2.76) rectangle (1.53,2.76);
+\coordinate (placement-out) at (1.53,0);
+\node[font=\sffamily\bfseries\fontsize{9}{10}\selectfont,inner sep=0pt]
+  at (0,2.52) {Seven IMUs};
+\begin{scope}[xshift=-6.7mm]
+% Legs, feet and arms are drawn in mirrored pairs. Anatomical left is
+% the reader's right in this anterior view.
+\foreach \side in {-1,1}{
+  \begin{scope}[xscale=\side]
+    % Leg contour widens at the thigh and calf and tapers to the ankle.
+    \path[placement outline] (.025,.33)
+      .. controls (.015,.11) and (.080,-.01) .. (.115,-.25)
+      .. controls (.143,-.51) and (.170,-.66) .. (.183,-.78)
+      .. controls (.170,-.90) and (.165,-1.05) .. (.226,-1.22)
+      .. controls (.283,-1.39) and (.313,-1.56) .. (.312,-1.72)
+      .. controls (.300,-1.78) and (.319,-1.86) .. (.367,-1.88)
+      .. controls (.414,-1.90) and (.456,-1.85) .. (.435,-1.76)
+      .. controls (.425,-1.68) and (.419,-1.61) .. (.430,-1.52)
+      .. controls (.454,-1.30) and (.488,-1.14) .. (.470,-.99)
+      .. controls (.463,-.90) and (.422,-.83) .. (.420,-.75)
+      .. controls (.428,-.55) and (.465,-.30) .. (.457,-.08)
+      .. controls (.456,.11) and (.427,.30) .. (.364,.40) -- cycle;
+    % An oblique forefoot gives the dorsum visible area for the sensor.
+    \path[placement outline] (.319,-1.69)
+      .. controls (.325,-1.76) and (.302,-1.82) .. (.317,-1.91)
+      .. controls (.336,-1.98) and (.420,-2.00) .. (.492,-1.97)
+      .. controls (.571,-1.96) and (.599,-1.92) .. (.561,-1.88)
+      .. controls (.503,-1.83) and (.455,-1.76) .. (.436,-1.69);
+    \draw[placement detail] (.207,-.74) .. controls (.252,-.80) and (.325,-.82) .. (.368,-.75);
+    % Arms are a secondary silhouette, ending alongside the upper thigh.
+    \path[placement outline] (.279,1.50)
+      .. controls (.419,1.52) and (.508,1.41) .. (.535,1.28)
+      .. controls (.568,1.10) and (.600,.92) .. (.622,.78)
+      .. controls (.661,.62) and (.695,.43) .. (.711,.30)
+      .. controls (.744,.23) and (.766,.12) .. (.730,.07)
+      .. controls (.691,.05) and (.662,.13) .. (.655,.18)
+      .. controls (.625,.17) and (.618,.22) .. (.619,.28)
+      .. controls (.571,.43) and (.514,.61) .. (.488,.76)
+      .. controls (.423,.89) and (.385,1.06) .. (.361,1.20)
+      -- cycle;
+  \end{scope}
+}
+% Torso and head.
+\path[placement outline] (-.13,1.78)
+  .. controls (-.13,1.65) and (-.18,1.62) .. (-.30,1.58)
+  .. controls (-.41,1.55) and (-.49,1.50) .. (-.49,1.38)
+  .. controls (-.49,1.27) and (-.40,1.18) .. (-.39,1.07)
+  .. controls (-.34,.91) and (-.29,.77) .. (-.30,.65)
+  .. controls (-.31,.52) and (-.44,.40) .. (-.43,.18)
+  .. controls (-.40,.19) and (-.29,.20) .. (-.22,.13)
+  .. controls (-.13,.06) and (-.06,.03) .. (0,.02)
+  .. controls (.06,.03) and (.13,.06) .. (.22,.13)
+  .. controls (.29,.20) and (.40,.19) .. (.43,.18)
+  .. controls (.44,.40) and (.31,.52) .. (.30,.65)
+  .. controls (.29,.77) and (.34,.91) .. (.39,1.07)
+  .. controls (.40,1.18) and (.49,1.27) .. (.49,1.38)
+  .. controls (.49,1.50) and (.41,1.55) .. (.30,1.58)
+  .. controls (.18,1.62) and (.13,1.65) .. (.13,1.78) -- cycle;
+\path[placement outline] (0,2.24)
+  .. controls (.146,2.24) and (.206,2.13) .. (.195,2.00)
+  .. controls (.188,1.88) and (.140,1.77) .. (.058,1.72)
+  .. controls (.021,1.70) and (-.021,1.70) .. (-.058,1.72)
+  .. controls (-.140,1.77) and (-.188,1.88) .. (-.195,2.00)
+  .. controls (-.206,2.13) and (-.146,2.24) .. (0,2.24) -- cycle;
+\draw[placement detail] (-.22,1.55) .. controls (-.14,1.49) and (-.08,1.49) .. (0,1.46)
+                                  .. controls (.08,1.49) and (.14,1.49) .. (.22,1.55);
+
+% Labels identify the segment locations. The leader for the posterior
+% pelvis refers to both symbols, not to a measurement-input connection.
+\draw[placement wire] (.24,.37) -- (.50,.53) -- (.97,.53);
+\draw[placement wire] (.41,-.23) -- (.99,-.23);
+\draw[placement wire] (.45,-1.12) -- (.99,-1.12);
+\draw[placement wire] (.56,-1.91) -- (.86,-1.72) -- (.99,-1.72);
+\node[placement label] at (1.02,.53) {Posterior\\[-.3pt]pelvis};
+\node[placement label] at (1.02,-.23) {Thighs};
+\node[placement label] at (1.02,-1.12) {Shanks};
+\node[placement label] at (1.02,-1.72) {Feet};
+\foreach \x/\y in {-.115/.33,-.30/-.23,.30/-.23,-.345/-1.12,.345/-1.12,-.443/-1.90,.443/-1.90}{
+  \path[placement imu] (\x-.064,\y-.064) rectangle (\x+.064,\y+.064);
+}
+\path[placement center] (.116,.241)--(.201,.326)--(.116,.411)--(.031,.326)--cycle;
+\end{scope}
+
+\path[placement imu] (-1.29,-2.264) rectangle (-1.162,-2.136);
+\node[placement key] at (-1.00,-2.20) {IMU};
+\path[placement center] (-1.226,-2.585)--(-1.141,-2.50)--(-1.226,-2.415)--(-1.311,-2.50)--cycle;
+\node[placement key] at (-1.00,-2.50) {Pelvis1--4 centroid};
+\end{scope}

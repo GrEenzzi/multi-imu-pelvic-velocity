@@ -1,0 +1,2 @@
+# PyTorch version used in the archived experiment environment.
+torch==2.7.0

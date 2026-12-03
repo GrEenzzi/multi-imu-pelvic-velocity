@@ -1,0 +1,119 @@
+{
+  "augmentation": null,
+  "comparison_arm": "A_base",
+  "model": {
+    "correction_scale": 0.1,
+    "dropout": 0.1,
+    "family": "height_local_experts",
+    "fusion": "learned",
+    "gate_mode": "dynamic",
+    "hidden": 64,
+    "num_layers": 2,
+    "prior_hidden": 16,
+    "prior_mode": "height_local"
+  },
+  "precision": {
+    "autocast": "bfloat16",
+    "checkpoint_selection_validation": "same_autocast_as_training",
+    "enabled": true,
+    "evaluation": "float32",
+    "physical_loss_dtype": "float32"
+  },
+  "prior_protocol": {
+    "common_indices": [
+      0
+    ],
+    "disabled_values_and_availability": "zero_before_encoding",
+    "excluded_indices": [
+      1,
+      2,
+      3
+    ],
+    "local_indices_by_expert": [
+      [],
+      [
+        4,
+        6
+      ],
+      [
+        5,
+        7
+      ]
+    ],
+    "shared_static_role_route": true,
+    "strict_local_scope": "prior_values_and_availability_before_expert_fusion",
+    "version": "height_plus_strict_local_v1"
+  },
+  "seed": 23,
+  "segment_protocol": {
+    "checkpoint_selection": "BF16_validation_subject_macro_window_displacement",
+    "cover_tail": true,
+    "endpoint": "actual_complete_segment_endpoint",
+    "loss_aggregation": "prefixes_within_segment_then_segments_equal_weight",
+    "loss_coordinates": "physical_3d_displacement_in_metres_coordinatewise_Huber",
+    "maximum_train_duration_s": 10.71,
+    "merge": "equal_mean_of_overlapping_predictions_before_single_real_dt_integration",
+    "prefix_eligibility": "strictly_before_the_actual_endpoint",
+    "prefix_endpoint": "exact_time_with_fractional_last_interval",
+    "prefix_horizons_s": [
+      2,
+      4,
+      6,
+      8
+    ],
+    "recurrent_state": "reset_per_200_interval_window",
+    "sampling": "uniform_subject_then_trial_then_accepted_segment",
+    "stride_intervals": 200,
+    "train_segments": 1964,
+    "train_subjects": 32,
+    "trajectory_monitor": "every_epoch_full_VAL_FP32_EPE_and_trajectory_RMSE_observation_only",
+    "window_intervals": 200
+  },
+  "sensor_indices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "sensor_set": "S7",
+  "training": {
+    "batch_unit": "segments",
+    "cache_trials": 4096,
+    "checkpoint_selection": "validation_subject_macro_displacement_rmse",
+    "cpu_threads": 4,
+    "displacement_huber_delta": 1.0,
+    "displacement_loss_weight": 0.5,
+    "distillation_weight": 0.0,
+    "early_stopping": false,
+    "effective_batch_size": 32,
+    "endpoint_loss_weight": 0.0,
+    "expert_loss_weight": 0.1,
+    "gradient_clip_norm": 1.0,
+    "learning_rate": 0.0003,
+    "max_epochs": 80,
+    "micro_batch_size": 32,
+    "monitor_trajectory_each_epoch": true,
+    "monitoring_precision": "float32",
+    "num_workers": 0,
+    "optimizer": "AdamW",
+    "prefix_horizons_s": [
+      2,
+      4,
+      6,
+      8
+    ],
+    "prefix_loss_weight": 0.0,
+    "segment_draws_per_epoch": 14080,
+    "segments_per_batch": 32,
+    "sequence_huber_delta": 1.0,
+    "validation_batch_size": 128,
+    "velocity_huber_delta": 1.0,
+    "velocity_loss_weight": 1.0,
+    "weight_decay": 0.0001,
+    "window_grouping": "segments"
+  },
+  "training_variant": "clean"
+}

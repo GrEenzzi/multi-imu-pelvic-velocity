@@ -1,0 +1,33 @@
+{
+  "base.py": {
+    "upstream": "anthro_multiimu_exploration_v8_20261108/vendor/v5/anthro_v5/models.py",
+    "upstream_sha256": "27488a6eaeab3331c06d635b19c8d291c79937caa054dc131d658964e618c05d",
+    "release_sha256": "27488a6eaeab3331c06d635b19c8d291c79937caa054dc131d658964e618c05d",
+    "changes": "none"
+  },
+  "side_specific.py": {
+    "upstream": "anthro_multiimu_exploration_v8_20261108/vendor/v7/anthro_v7/models.py",
+    "upstream_sha256": "ef1df853dc33bc29a9efb2cd116248639d6df1f20ef25577bbbdf517d7e40c0d",
+    "release_sha256": "0e0195d4b4c33f517a8598c5c20ddd1fdd7e2c0f790a7377c900516eca3e1c68",
+    "changes": "package-relative imports"
+  },
+  "broadcast.py": {
+    "upstream": "anthro_multiimu_ablation_v9_20261108/anthro_v9/models.py",
+    "upstream_sha256": "5c95d855dc715740692e2de3b189150cee8c742b6790968d908a9febb4910dbf",
+    "release_sha256": "e90c0c8083bcc53fa0da216a7439f68c20f80453a1385b4d93b8bc816922eec7",
+    "changes": "package-relative imports"
+  },
+  "secondary.py": {
+    "upstream": "anthro_multiimu_confirmation_v12_20261117/anthro_v12/models.py",
+    "upstream_sha256": "070187d854dfdfde55ea1e3f2555e0242273a2d886edac64cf1146172f8a1b0e",
+    "release_sha256": "4afa8cabb0abea6e0a1f1515aabf82fa0f1d5c65846ee7828338170f57054322",
+    "changes": "package-relative imports"
+  },
+  "arms.py": {
+    "upstream": "anthro_multiimu_sensors_v17_20261124/training/models.py",
+    "upstream_sha256": "9a50222662b1c2b84157526adb0b18c093649d81bf8763ec607f96e94187df72",
+    "copied_symbol": "HeightOnly",
+    "changes": "Original HeightOnly class; new portable architecture factory for the seven arms.",
+    "release_sha256": "79c15287786b88553a6f7250abdee56220cdf72c49b616fce443ca716704a0de"
+  }
+}

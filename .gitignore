@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.DS_Store
+.venv/
+build/
+*.aux
+*.log
+*.pt
+*.pth
+*.ckpt
+*.h5
+*.npz
